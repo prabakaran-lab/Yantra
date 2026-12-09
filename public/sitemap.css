@@ -1,0 +1,21 @@
+/* Sitemap page. Light colours only. */
+.sm-hero { padding: clamp(120px, 14vw, 170px) 0 28px; background: linear-gradient(180deg, #fff3e2 0%, #fff 100%); }
+.sm-hero h1 { margin: 18px 0 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; color: #12212f; }
+.sm-lead { margin: 16px 0 0; max-width: 60ch; font-size: var(--fs-lead, 18px); line-height: 1.65; color: var(--mute, #5a6877); }
+.sm-main { padding: 20px 0 clamp(56px, 7vw, 96px); background: #fff; }
+.sm-grid { display: block; column-count: 2; column-gap: 22px; }
+.sm-g { display: inline-block; width: 100%; break-inside: avoid; margin: 0 0 22px; padding: 24px 24px 14px; border-radius: 26px; background: linear-gradient(180deg, #fffaf3, #fff); border: 1px solid #f0e3d2; box-shadow: 0 24px 50px -36px rgba(194, 120, 40, .4); }
+.sm-gh { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.sm-gh > b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #fff0dc; color: #e56f06; font-size: 14px; font-weight: 800; box-shadow: inset 0 0 0 1px #f6d8b0; }
+.sm-gh h2 { margin: 0; font-size: 22px !important; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; color: #12212f; }
+.sm-gh p { margin: 2px 0 0; font-size: 13.5px; color: #8a97a6; }
+.sm-g ul { list-style: none; margin: 0; padding: 0; }
+.sm-g li + li { border-top: 1px solid #f3e9db; }
+.sm-g a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 4px; color: #12212f; border-radius: 12px; transition: background .2s, padding .2s; }
+.sm-g a:hover { background: #fff3e2; padding-inline: 12px; }
+.sm-t b { display: block; font-size: 15.5px; line-height: 1.3; font-weight: 700; }
+.sm-t small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: #5a6877; }
+.sm-g a i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff0dc; color: #e56f06; transition: transform .2s; }
+.sm-g a:hover i { transform: translateX(3px); }
+@media (max-width: 900px) { .sm-grid { column-count: 1; } }
+@media (max-width: 560px) { .sm-g { padding: 20px 16px 8px; border-radius: 22px; } .sm-gh h2 { font-size: 20px !important; } }

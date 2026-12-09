@@ -1,0 +1,11 @@
+/* Site-wide back-to-top button (scrollnav.js). Replaces the old animated one. */
+.stt { display: none !important; }
+.snav { position: fixed; z-index: 60; right: max(28px, env(safe-area-inset-right)); bottom: 100px; display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border: 0; border-radius: 50%; background: #fff; color: #c25e00; cursor: pointer; box-shadow: 0 0 0 1px rgba(16, 33, 47, .1), 0 12px 26px -12px rgba(20, 30, 40, .5);
+  opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s, color .2s; }
+.snav.on { opacity: 1; transform: none; pointer-events: auto; }
+.snav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.snav:hover { background: #f7861e; color: #fff; transform: translateY(-3px); }
+.snav:focus-visible { outline: 2px solid #f7861e; outline-offset: 3px; }
+@media (max-width: 760px) { .snav { right: 16px; bottom: 74px; width: 40px; height: 40px; } .snav svg { width: 18px; height: 18px; } }
+@media print { .snav { display: none !important; } }

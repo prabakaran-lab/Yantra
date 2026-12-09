@@ -1,0 +1,12 @@
+/* 404 */
+.nf { margin-top: 88px; padding: 96px 0 112px; text-align: center; background: linear-gradient(180deg, #ffe9d0 0%, #fff3e3 45%, #fffaf3 100%); }
+.nf-n { margin: 0; font-size: clamp(110px, 18vw, 220px); line-height: .9; font-weight: 800; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 2px rgba(247,134,30,.7); }
+.nf h1 { margin: 12px auto 0; max-width: 700px; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; }
+.nf-p { margin: 16px auto 0; max-width: 460px; font-size: 17px; color: var(--mute); }
+.nf-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.nf-act .btn { padding: 15px 28px; border-radius: 14px; font-size: 15.5px; }
+
+@media (max-width: 900px) { .nf { padding: 64px 0 80px; } }
+
+.btn-line { color: var(--ink); background: rgba(255,255,255,.75); border: 1px solid rgba(16,33,47,.2); }
+.btn-line:hover { background: #fff; border-color: rgba(16,33,47,.4); }

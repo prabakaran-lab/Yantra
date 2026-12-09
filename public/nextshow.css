@@ -1,0 +1,105 @@
+/* Events page: "Where can you meet Yantra24x7 next?" — text left, event ticket card with live countdown right */
+.ns2 { position: relative; overflow: hidden; padding: clamp(72px, 8vw, 120px) 0; background: linear-gradient(135deg, #fff6ec 0%, #ffead2 55%, #fff3e4 100%); border-top: 1px solid #f3dcc0; border-bottom: 1px solid #f3dcc0; }
+.ns2::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(194, 94, 0, .13) 1px, transparent 1.5px); background-size: 24px 24px; -webkit-mask-image: radial-gradient(ellipse at 80% 50%, #000, transparent 65%); mask-image: radial-gradient(ellipse at 80% 50%, #000, transparent 65%); }
+.ns2-glow { position: absolute; right: -10%; top: -30%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 166, 77, .45), transparent 65%); filter: blur(20px); animation: ns2Drift 14s ease-in-out infinite alternate; }
+@keyframes ns2Drift { to { transform: translate(-8%, 10%) scale(1.08); } }
+.ns2-w { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(36px, 6vw, 96px); align-items: center; }
+
+.ns2-eye { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #f2d4af; font: 800 11.5px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: #c25e00; }
+.ns2-eye i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 0 rgba(22, 163, 74, .5); animation: ns2Ping 1.8s infinite; }
+@keyframes ns2Ping { 70% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); } }
+.ns2 h2 { margin: 18px 0 0; max-width: 16ch; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.06; font-weight: 800; letter-spacing: -.04em; color: #12212f; text-wrap: balance; }
+.ns2 h2 span { background: linear-gradient(90deg, #f7861e, #e5620a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ns2-txt > p { margin: 18px 0 0; max-width: 560px; font-size: 17px; line-height: 1.7; color: #4a5968; }
+.ns2-facts { display: flex; flex-wrap: wrap; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; }
+.ns2-facts li { margin: 0; padding: 0 24px; border-left: 1px solid #efcfa8; }
+.ns2-facts li:first-child { padding-left: 0; border-left: 0; }
+.ns2-facts li::before { display: none; }
+.ns2-facts b { display: block; font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: #e56f06; }
+.ns2-facts small { font-size: 13.5px; font-weight: 600; color: #6b7886; }
+.ns2 .v3-btns { margin-top: 32px; }
+
+/* ticket card */
+.ns2-card { position: relative; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px rgba(16, 33, 47, .06), 0 50px 90px -50px rgba(120, 60, 10, .6); overflow: hidden; transform: rotate(1.2deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+.ns2-card:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 0 0 1px rgba(247, 134, 30, .25), 0 60px 100px -50px rgba(247, 134, 30, .55); }
+.ns2-photo { position: relative; aspect-ratio: 16 / 8; overflow: hidden; }
+.ns2-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.ns2-card:hover .ns2-photo img { transform: scale(1.05); }
+.ns2-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(18, 33, 47, .45)); }
+.ns2-tag { position: absolute; z-index: 1; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(6px); font-size: 12.5px; font-weight: 800; color: #12212f; }
+.ns2-tag i { width: 7px; height: 7px; border-radius: 50%; background: #f7861e; }
+.ns2-tk { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 22px 24px; border-bottom: 2px dashed #f0e2d1; }
+.ns2-tk::before, .ns2-tk::after { content: ""; position: absolute; bottom: -12px; width: 22px; height: 22px; border-radius: 50%; background: #ffeedd; }
+.ns2-tk::before { left: -11px; } .ns2-tk::after { right: -11px; }
+.ns2-date { display: grid; justify-items: center; width: 72px; padding: 8px 0 10px; border-radius: 16px; background: linear-gradient(160deg, #ffa24a, #f7861e); color: #fff; box-shadow: 0 14px 24px -12px rgba(247, 134, 30, .8); }
+.ns2-date small { font: 800 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: .12em; opacity: .9; }
+.ns2-date b { font-size: 32px; line-height: 1.05; font-weight: 800; }
+.ns2-date em { font-style: normal; font-size: 11.5px; font-weight: 700; opacity: .9; }
+.ns2-info { display: grid; gap: 3px; }
+.ns2-info b { font-size: 21px; letter-spacing: -.02em; color: #12212f; }
+.ns2-info span { font-size: 14px; color: #5a6878; }
+.ns2-stall { display: inline-flex; width: fit-content; margin-top: 4px; padding: 3px 10px; border-radius: 99px; background: #fff4e8; font-size: 12.5px !important; font-weight: 700; color: #c25e00 !important; }
+.ns2-cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 20px 24px 6px; }
+.ns2-cd div { display: grid; justify-items: center; padding: 12px 4px; border-radius: 14px; background: #12212f; }
+.ns2-cd b { font-size: 26px; line-height: 1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.ns2-cd small { margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ffb066; }
+.ns2-cd.done div { background: #16a34a; }
+.ns2-cal { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 14px 24px 22px; padding: 12px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px #f2d4af; font-size: 14.5px; font-weight: 700; color: #c25e00; text-decoration: none; transition: background .2s, color .2s, box-shadow .2s; }
+.ns2-cal svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ns2-cal:hover { background: #f7861e; color: #fff; box-shadow: none; }
+
+@media (max-width: 900px) {
+  .ns2-w { grid-template-columns: 1fr; }
+  .ns2-card { transform: none; max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .ns2-facts li { padding: 0 14px; } .ns2-facts b { font-size: 21px; }
+  .ns2-cd { gap: 6px; padding: 16px 16px 4px; } .ns2-cd b { font-size: 21px; }
+  .ns2-tk { padding: 18px; } .ns2-cal { margin: 12px 16px 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .ns2-glow, .ns2-eye i { animation: none; } }
+.ns2 .v3-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.ns2 .btn-line { display: inline-flex; align-items: center; padding: 0 24px; min-height: 50px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #ecd3b4; color: #12212f; font-weight: 700; text-decoration: none; transition: box-shadow .2s, color .2s, transform .2s; }
+.ns2 .btn-line:hover { box-shadow: inset 0 0 0 1.5px #f7861e; color: #c25e00; transform: translateY(-2px); }
+
+/* Hero: IMTEX 2027 next show (Hall 6, Stall A104) */
+.hx-facts { display: flex; flex-wrap: wrap; gap: 0; margin: -8px 0 28px; padding: 0; list-style: none; }
+.hx-facts li { margin: 0; padding: 2px 20px; border-left: 1px solid #efd3b2; display: grid; gap: 3px; }
+.hx-facts li::before { display: none; }
+.hx-facts li:first-child { padding-left: 0; border-left: 0; }
+.hx-facts small { font: 800 10.5px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase; color: #a08a70; }
+.hx-facts b { font-size: 19px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; color: #12212f; }
+.hx-facts li:nth-child(2) b, .hx-facts li:nth-child(3) b { color: #e5620a; }
+.hx-note { margin: 18px 0 0; font-size: 14px; color: #5d6b7a; }
+.hx-note a { color: #c25e00; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(194, 94, 0, .35); }
+.hx-note a:hover { border-color: #c25e00; }
+.hx-card .evr-photo img { object-position: 50% 40%; }
+.hx-card .evr-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(10, 20, 30, .72)); pointer-events: none; }
+.hx-stall { position: absolute; right: 16px; top: 16px; z-index: 1; display: grid; justify-items: center; min-width: 92px; padding: 10px 14px 9px; border-radius: 18px; background: linear-gradient(160deg, #f7861e, #e5620a); color: #fff; box-shadow: 0 16px 30px -14px rgba(229, 98, 10, .9), inset 0 0 0 1px rgba(255, 255, 255, .25); transform: rotate(3deg); }
+.hx-stall small { font: 800 10px/1.2 var(--mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+.hx-stall b { font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.hx-cd { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hx-cd > span { display: grid; justify-items: center; padding: 9px 4px 8px; border-radius: 14px; background: rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: #fff; }
+.hx-cd b { font-size: 22px; line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hx-cd small { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.hx-cd.done { display: none; }
+@media (max-width: 900px) {
+  .hx-facts { margin: -4px 0 20px; row-gap: 12px; }
+  .hx-facts li { padding: 0 14px; }
+  .hx-facts b { font-size: 16px; }
+  .hx-card .evr-photo { aspect-ratio: 4 / 4.4; }
+  .hx-stall { min-width: 78px; padding: 8px 11px 7px; } .hx-stall b { font-size: 24px; }
+  .hx-cd { gap: 6px; left: 12px; right: 12px; bottom: 12px; } .hx-cd b { font-size: 18px; }
+}
+@media (max-width: 520px) { .hx-facts { display: grid; grid-template-columns: 1fr 1fr; row-gap: 14px; } .hx-facts li { padding: 0 0 0 14px; } .hx-facts li:nth-child(odd) { padding-left: 0; border-left: 0; } }
+
+/* hero card: IMTEX 2027 logo on white instead of a photo */
+.hx-card .hx-logo { display: grid; place-items: center; padding: 64px 36px 112px; background: radial-gradient(ellipse at 50% 40%, #fff 0%, #fff 55%, #fff4e8 100%); }
+.hx-card .hx-logo::after { display: none; }
+.hx-card .hx-logo img { width: 100%; max-width: 360px; height: auto; object-fit: contain; transform: none !important; mix-blend-mode: multiply; }
+.hx-card .hx-logo .evr-tag { box-shadow: 0 0 0 1px #f2d4af; }
+.hx-card .hx-logo .hx-cd > span { background: #fff6ec; box-shadow: inset 0 0 0 1px #f2d4af; color: #12212f; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hx-card .hx-logo .hx-cd b { color: #e5620a; }
+.hx-card .hx-logo .hx-cd small { color: #8a7660; opacity: 1; }
+.hx-card .evr-cap { border-top: 1px solid #f1e3d2; }
+@media (max-width: 900px) { .hx-card .hx-logo { aspect-ratio: auto; padding: 70px 24px 100px; } .hx-card .hx-logo img { max-width: 290px; } }

@@ -1,0 +1,25 @@
+# Yantra24x7
+
+> Yantra24x7 is an Industrial IoT (IIoT) company based in Coimbatore, India, with a US office in Farmington Hills, Michigan. Its Yantra Connect Edge AI Accelerator connects CNC, injection molding, rotomolding, laser, press brake, die casting and older machines. Its software shows live status, downtime and OEE on phones, computers and shop-floor screens. It also records how every part was made and sends the right alert to the right person. Yantra24x7 is a brand of Profimax Digiconnect Private Limited and is trusted by 150+ manufacturers.
+
+## Products
+- [Products: Yantra Pulse, Yantra TraceGuard, Smart Buddy](https://www.yantra24x7.com/products)
+- [Yantra24x7 AI: an assistant that watches your machines and answers questions in plain words](https://www.yantra24x7.com/yantra24x7-ai)
+- [Which machines it works with, including old machines](https://www.yantra24x7.com/solution)
+- [RotoSight: IoT monitoring for rotomolding plants](https://www.yantra24x7.com/rotosight)
+- [PiatIQ: air temperature inside the mold](https://www.yantra24x7.com/piatiq)
+
+## Learn
+- [What is Industrial IoT (IIoT)?](https://www.yantra24x7.com/resources/what-is-industrial-iot)
+- [What is OEE?](https://www.yantra24x7.com/resources/what-is-oee)
+- [Why CNC machines sit idle](https://www.yantra24x7.com/resources/why-cnc-machines-sit-idle)
+- [Rotomolding cycle control](https://www.yantra24x7.com/resources/rotomolding-cycle-control)
+
+## Company
+- [Will it work on my machine? (compatibility check)](https://www.yantra24x7.com/machine-check)
+- [ROI calculator](https://www.yantra24x7.com/roi-calculator)
+- [Rotomolding ROI calculator](https://www.yantra24x7.com/rotomolding-roi)
+- [Contact and about](https://www.yantra24x7.com/contact)
+- [Careers](https://www.yantra24x7.com/careers)
+- [Rotoplas 2026, Booth 323](https://www.yantra24x7.com/event)
+- [Gallery](https://www.yantra24x7.com/gallery)

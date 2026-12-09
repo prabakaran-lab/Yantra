@@ -1,0 +1,50 @@
+/* Blog post polish (loaded last on every guide): an editorial reading layout. Fewer boxes, calmer colour,
+   clearer hierarchy. Styles only: the article text and structure are unchanged. */
+
+/* ---- reading column ---- */
+.ba-sec { padding-top: clamp(40px, 5vw, 72px); }
+.ba-art-body p, .ba-art-body li { font-size: 17.5px; line-height: 1.8; color: #2c3a49; }
+.ba-art-body > h2 { margin-top: 64px; padding-top: 0; border-top: 0; font-size: clamp(26px, 2.3vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+.ba-art-body > .ba-short + h2 { margin-top: 48px; }
+.ba-art-body > h2 + p { margin-top: 14px; }
+.ba-art-body > p + p { margin-top: 18px; }
+.ba-art-body a:not(.btn) { color: #c25e00; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* ---- short answer: a quiet note, not a banner ---- */
+.ba-short { margin: 0 0 8px; padding: 22px 26px; border-radius: 16px; background: #fffaf4; box-shadow: inset 3px 0 0 #f7861e, 0 0 0 1px #f3e6d6; }
+.bl-art .ba-short p { font-size: 17.5px !important; line-height: 1.75 !important; color: #1f2d3b; }
+
+/* ---- bullet lists: clean rows with a small marker, no cards ---- */
+.bl-art ul, .bl-art ol { gap: 0; margin: 18px 0 0; }
+.bl-art li { padding: 10px 0 10px 30px; border-radius: 0; background: none; box-shadow: none; }
+.bl-art ul > li::before { left: 4px; top: 22px; width: 7px; height: 7px; border-radius: 50%; background: #f7861e; box-shadow: none; }
+/* numbered steps: a thin connecting line, numbers in outline circles */
+.bl-art ol > li { padding: 12px 0 12px 46px; }
+.bl-art ol > li::before { left: 0; top: 12px; width: 30px; height: 30px; background: #fff; color: #c25e00; box-shadow: inset 0 0 0 1.5px #f7b26a; font-weight: 800; }
+.bl-art ol > li:not(:last-child)::after { content: ""; position: absolute; left: 14.25px; top: 46px; bottom: -10px; width: 1.5px; background: #f3dfc6; }
+.ba-chiplist { gap: 8px !important; }
+.ba-chiplist li { padding: 7px 14px !important; }
+
+/* ---- worked equation & tables: one calm panel each ---- */
+.ba-art-body .rs-eq { border-radius: 14px; background: #fffaf4; box-shadow: 0 0 0 1px #f3e6d6; }
+.ba-art-body table { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #ece3d7; }
+
+/* ---- contents list: no stray ring, quieter numbers ---- */
+.ba-ring { display: none !important; }
+.ba-side .bl-toc > b { padding-bottom: 12px; }
+.ba-side .bl-toc a { padding: 8px 0; font-size: 14.5px; line-height: 1.45; }
+
+/* ---- next-step card on the right: lighter ---- */
+.ba-rail .bl-box { border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px #efe4d6, 0 24px 40px -34px rgba(60, 40, 20, .45); }
+
+/* ---- after the article: author + share become one row, then the call to action ---- */
+.ba-end { gap: 0; margin-top: 64px; padding-top: 28px; border-top: 1px solid #efe6da; }
+.ba-author { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ba-endshare { margin-top: 18px; padding: 16px 0 28px; border-radius: 0; box-shadow: none; border-bottom: 1px solid #efe6da; }
+.ba-cta { margin-top: 36px; border-radius: 24px; }
+
+@media (max-width: 700px) {
+  .ba-art-body p, .ba-art-body li { font-size: 16.5px; }
+  .ba-art-body > h2 { margin-top: 48px; font-size: 24px; }
+  .ba-short { padding: 18px 20px; }
+}
