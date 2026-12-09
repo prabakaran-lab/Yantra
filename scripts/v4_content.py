@@ -1,0 +1,578 @@
+# Website content v4 (28 Nov 2026): copy for the new pages, taken from the content PDF.
+# Laser is left out on purpose (the team asked for no laser machines on the site).
+# Block types: ('h2', text) ('h3', text) ('p', html) ('ul', [html]) ('ol', [html]) ('table', [head], [[cells]])
+#              ('btns', [(label, href)]) ('note', html) ('eq', html) ('img', src, alt, w, h) ('form',) ('cards', [(title, text, href)])
+BOOK = ('Book a Pilot PoV', '/pilot-pov')
+ROI = ('Try the ROI calculator', '/roi-calculator')
+
+PAGES = []
+def page(**k): PAGES.append(k)
+
+# ---------------------------------------------------------------- 08 About
+page(path='about', crumbs=[('About', None)],
+  title='About Yantra24x7 | Industrial IoT Company in Coimbatore',
+  desc='Yantra24x7 is an Industrial IoT company from Coimbatore, India, with a US office in Michigan. See who we are, what we make and who trusts us.',
+  eyebrow='About us', h1a='About Yantra24x7', h1b='An Industrial IoT company from Coimbatore, India',
+  lead="We help factories see what every machine is doing, live, without replacing any machine. Built in Coimbatore, one of India's main manufacturing cities, and used by 150+ manufacturers in India and the US.",
+  btns=[BOOK, ('See our products', '/products')], img=('/img/gateway-cut.webp?v=5', 'Yantra Connect Edge AI Accelerator, industrial IoT gateway by Yantra24x7', 1272, 856),
+  blocks=[
+    ('h2', 'Who is Yantra24x7?'),
+    ('p', 'Yantra24x7 is an Industrial IoT (IIoT) company based in Coimbatore, India, with a US office in Farmington Hills, Michigan. Its Yantra Connect Edge AI Accelerator connects CNC, injection molding, rotomolding, press brake, die casting and older machines. Its software shows live status, downtime and OEE on phones, computers and shop-floor screens. It also records how every part was made and sends the right alert to the right person. Yantra24x7 is a brand of Profimax Digiconnect Private Limited and is trusted by 150+ manufacturers.'),
+    ('h2', 'Yantra24x7 at a glance'),
+    ('table', ['Fact', 'Detail'], [
+      ['Brand', 'Yantra24x7'], ['Legal name', 'Profimax Digiconnect Private Limited'],
+      ['What we do', 'Industrial IoT machine monitoring, part traceability and shop-floor alerts'],
+      ['Head office', '56-C Bharathi Park, 2nd Cross Road, Saibaba Colony, Coimbatore, Tamil Nadu 641011, India'],
+      ['US office', '31700 West Thirteen Mile Road, Suite 205, Farmington Hills, MI 48334, USA'],
+      ['Customers', '150+ manufacturers'], ['Hardware', 'Yantra Connect Edge AI Accelerator'],
+      ['Software', 'Yantra Pulse, Yantra TraceGuard, Smart Buddy, RotoSight, PiatIQ'],
+      ['Recognition', 'Patented technology · FANUC Integrator · NASSCOM DeepTech Club I4.0 · Make in India'],
+      ['Trade shows', '12 since 2017, including IMTEX, Intec, HIMTEX and Rotoplas']]),
+    ('h2', 'Why did we build Yantra24x7?'),
+    ('p', 'Most factories already have good machines. What they lack is a way to see, minute by minute, which machine is running, which one is waiting, and why. Owners find out about lost hours at the end of the shift, from paper sheets. We built Yantra24x7 so that every machine, old or new, can tell the right person what is happening, while there is still time to act.'),
+    ('h2', 'What does Yantra24x7 make?'),
+    ('h3', 'Hardware: the Yantra Connect Edge AI Accelerator'),
+    ('p', 'A small box on the shop floor that connects machines of any age and brand and processes their data at the factory. <a href="/edge-ai-accelerator">About the Edge AI Accelerator →</a>'),
+    ('h3', 'Software: one platform, three products'),
+    ('p', 'Yantra Pulse shows every machine live. Yantra TraceGuard records how every part was made and stops mistakes. Smart Buddy sends the right alert to the right person on WhatsApp and email. <a href="/products">See all products →</a>'),
+    ('h3', 'Tools for rotomolders'),
+    ('p', 'RotoSight monitors every arm and cycle of a rotomolding machine. PiatIQ measures the air temperature inside the mold. <a href="/rotomolding">Rotomolding tools →</a>'),
+    ('h2', 'Where is Yantra24x7 based?'),
+    ('p', 'Our head office and engineering team are in Coimbatore, Tamil Nadu. Coimbatore is home to thousands of machine shops, foundries, pump makers and auto component suppliers, so our team builds and tests on real shop floors close to home. Our office in Farmington Hills, Michigan, supports customers across North America, including rotomolding plants.'),
+    ('h2', 'Who uses Yantra24x7?'),
+    ('p', 'More than 150 manufacturers, from precision engineering and auto components to compressors and molding.'),
+    ('logos',),
+    ('h2', 'What recognition has Yantra24x7 received?'),
+    ('ul', ['<b>Patented technology</b> for connecting machines.', '<b>FANUC Integrator</b>, so FANUC CNC machines connect directly.',
+            '<b>NASSCOM DeepTech Club I4.0</b> member (I4.0 means Industry 4.0).', '<b>Make in India:</b> designed and built in India.']),
+    ('h2', 'See what Yantra24x7 can do on your own machine'),
+    ('p', 'Book a Pilot PoV: a 30-minute call, an on-site check of one machine, then a short report. No obligation.'),
+    ('btns', [BOOK, ('Contact us', '/contact'), ('See our trade shows', '/gallery')]),
+  ],
+  faq_title='Questions about Yantra24x7', faqs=[
+    ('Who owns Yantra24x7?', 'Yantra24x7 is a brand of Profimax Digiconnect Private Limited, an Industrial IoT company based in Coimbatore, Tamil Nadu, India.'),
+    ('Where is Yantra24x7 located?', 'The head office is in Saibaba Colony, Coimbatore, Tamil Nadu, India. The US office is in Farmington Hills, Michigan, and supports customers across North America.'),
+    ('What does Yantra24x7 do?', 'Yantra24x7 connects factory machines of any age and brand to a live dashboard. It shows which machines are running, idle or stopped, why they stopped, how every part was made, and sends alerts to the right person on WhatsApp and email.'),
+    ('Is Yantra24x7 an Indian company?', 'Yes. Yantra24x7 is designed and built in Coimbatore, India, and also serves customers in the US through its Michigan office.'),
+    ('How many customers does Yantra24x7 have?', 'Yantra24x7 is trusted by 150+ manufacturers in India and the US.')],
+  schema=['AboutPage', 'Organization'])
+
+# ---------------------------------------------------------------- 09 Pilot PoV
+page(path='pilot-pov', crumbs=[('Pilot PoV', None)],
+  title='Pilot PoV: Machine Monitoring Proof of Value | Yantra24x7',
+  desc='Book a Pilot PoV with Yantra24x7: a 30-minute call, an on-site check of one machine and a short report on hidden capacity. No obligation.',
+  eyebrow='Pilot Proof-of-Value (PoV)', h1a='Prove it on your own machine first.', h1b='Book a Pilot PoV: a 30-minute call, an on-site machine check and a short report.',
+  lead='PoV means Proof-of-Value. Before you decide anything, we show you, on one of your own machines, how much output is being lost and how much Yantra24x7 could win back. No obligation.',
+  btns=[('Book a Pilot PoV', '#book'), ('Call India +91 95009 10403', 'tel:+919500910403'), ('Call US +1 313 486 9697', 'tel:+13134869697')],
+  blocks=[
+    ('h2', 'What is a Pilot PoV?'),
+    ('p', "A Pilot PoV is Yantra24x7's first step with every factory. It has three parts: a 30-minute call about your machines and your biggest loss, an on-site check of your slowest or busiest machine, and a short report on hidden capacity and likely savings. You see real numbers from your own floor before you spend anything on a rollout."),
+    ('h2', 'How does the Pilot PoV work?'),
+    ('ol', ['<b>30-minute call.</b> We ask about your machines, shifts and the problem you want to fix first: idle machines, breakdowns, quality or paperwork.',
+            '<b>On-site check.</b> Our engineer visits and checks your slowest or busiest machine, the one that sets the pace for your whole floor.',
+            '<b>Short report.</b> You get a short report: where output is being lost, how much hidden capacity the machine has, and the likely savings.']),
+    ('h2', 'What do you get from the Pilot PoV?'),
+    ('table', ['You get', 'What it tells you'], [
+      ['A clear picture of one bottleneck machine', 'When it runs, when it waits, and why'],
+      ['Hidden capacity in hours', 'How much more the machine could produce without overtime or a new machine'],
+      ['Likely savings', 'What those hours are worth to your factory'],
+      ['A recommended first module', 'Which Yantra24x7 product would pay back fastest for you'],
+      ['A clear price for a rollout', 'What it would cost to connect the machines you choose']]),
+    ('h2', 'Who should book a Pilot PoV?'),
+    ('ul', ['<b>Machine shops</b> with 5 to 50 machines that want to know where output is lost.',
+            '<b>Larger plants</b> that want proof on one machine before a plant-wide rollout.',
+            '<b>Suppliers facing audits</b> (IATF 16949, AS9100, ISO 13485) that want to see how part records would work.',
+            '<b>Rotomolders</b> who want to see RotoSight and PiatIQ on their own plant (US: our Michigan office).']),
+    ('h2', 'Can the Pilot PoV be done on an old machine?'),
+    ('p', 'Yes. The Edge AI Accelerator reads simple signals from older machines, such as a light, a part counter or the electric current, so even a machine with no network port can be checked. Nothing is replaced and no machine program is changed.'),
+    ('form',),
+  ],
+  faq_title='Questions about the Pilot PoV', faqs=[
+    ('What does PoV mean?', 'PoV stands for Proof-of-Value. It means you see the value on your own machine, with your own numbers, before you decide to buy anything.'),
+    ('What is included in the Pilot PoV?', 'A 30-minute call, an on-site check of your slowest or busiest machine, and a short report on hidden capacity, where output is lost and the likely savings.'),
+    ('Do I have to buy anything after the Pilot PoV?', 'No. There is no obligation. You keep the report and decide in your own time.'),
+    ('How long does it take?', 'The call takes 30 minutes. The on-site check is planned with you on the call, at a time that does not stop production.'),
+    ('Will my machine stop during the check?', 'No. Machines keep running. Nothing is replaced and no machine program is changed.'),
+    ('What happens after the Pilot PoV?', 'If you want to go ahead, we connect the machines you choose. Most factories see live dashboards within about a week.'),
+    ('Can I book a Pilot PoV in the US?', 'Yes. Our Farmington Hills, Michigan office handles Pilot PoVs across North America, including rotomolding plants. Call +1 313 486 9697.')],
+  schema=['Service'], cta=('Ready to see what your machines are hiding?', 'One call, one machine checked, one short report.'))
+
+# ---------------------------------------------------------------- 10 Edge AI Accelerator
+page(path='edge-ai-accelerator', crumbs=[('Edge AI Accelerator', None)],
+  title='Yantra Connect Edge AI Accelerator: Industrial IoT Gateway',
+  desc='A small box that connects old and new machines, processes data at your factory and sends it to your Yantra24x7 dashboard. FANUC, OPC UA, MTConnect.',
+  eyebrow='Hardware', h1a='One small box. Every machine connected.', h1b='Yantra Connect Edge AI Accelerator: the industrial IoT gateway for old and new machines.',
+  lead='The Yantra Connect Edge AI Accelerator is a small box that sits on your shop floor. It reads signals from your machines, processes the data right there at your factory, and sends it to your Yantra24x7 dashboard. It works on new machines and on old ones with no network port.',
+  btns=[BOOK, ('See which machines connect', '/integrations')], img=('/img/gateway-cut.webp?v=5', 'Yantra Connect Edge AI Accelerator, industrial IoT gateway by Yantra24x7', 1272, 856),
+  blocks=[
+    ('flow',),
+    ('h2', 'What is an edge AI accelerator?'),
+    ('p', "An edge AI accelerator is a small computer placed close to your machines. \"Edge\" means the data is handled at your factory, at the edge of the network, instead of being sent far away first. This makes alerts faster and keeps your shop floor working even when data has to travel. Yantra24x7's version is called the Yantra Connect Edge AI Accelerator."),
+    ('h2', 'What does the Edge AI Accelerator do?'),
+    ('table', ['It does', 'It does not'], [
+      ['Read signals and data from your machines', 'Change your machine programs'],
+      ['Process the data on site, at your factory', 'Need a network port on old machines'],
+      ['Send live status, part counts and alerts to your dashboard', 'Need any machine to be replaced'],
+      ['Work with machines of any age and brand', 'Stop your machines while it is installed']]),
+    ('h2', 'How does the Edge AI Accelerator connect to a machine?'),
+    ('p', 'It uses whichever language the machine already speaks.'),
+    ('ul', ['<b>Newer machines</b> share data directly: FANUC CNC controls, MTConnect, OPC UA, Euromap (injection molding) and Modbus. <a href="/integrations">See all integrations →</a>',
+            '<b>Older machines</b> with no data port give simple signals: a light that is on when the machine runs, a part counter, or the electric current, read by a clip-on sensor around the power cable.']),
+    ('h2', 'Which machines can it connect?'),
+    ('p', 'CNC machines and VMCs, injection molding machines, rotomolding machines, press brakes, die casting cells, welding machines and robots, of any brand and age.'),
+    ('h2', 'How is the Edge AI Accelerator set up?'),
+    ('ol', ['<b>Plan.</b> In the Pilot PoV, we check your machines and decide how each one connects.',
+            '<b>Install.</b> Our team fits the box and connects the machines. Machines keep running.',
+            '<b>Go live.</b> Your machines appear on the dashboard, usually within about a week.']),
+    ('p', 'How many machines one box connects, its power supply and its network (Ethernet, Wi-Fi or 4G) depend on your machines. We plan this with you during the Pilot PoV.'),
+    ('h2', 'Where does the data go?'),
+    ('p', 'The Edge AI Accelerator processes the data at your factory, then sends it to your Yantra24x7 dashboard. The data can be stored in the cloud or on a local server at your factory. A steady internet connection keeps your dashboard and alerts live.'),
+    ('h2', 'What can you do once machines are connected?'),
+    ('ul', ['See every machine live with <b>Yantra Pulse</b>: running, idle or stopped, parts made, OEE.', 'Trace every part and stop mistakes with <b>Yantra TraceGuard</b>.',
+            'Send the right alert to the right person with <b>Smart Buddy</b>.', 'Monitor rotomolding arms and molds with <b>RotoSight</b> and <b>PiatIQ</b>.']),
+  ],
+  faq_title='Questions about the Edge AI Accelerator', faqs=[
+    ('What is the Yantra Connect Edge AI Accelerator?', 'It is a small box that sits on your shop floor. It reads signals from your machines, processes the data at your factory, and sends it to your Yantra24x7 dashboard.'),
+    ('Is it the same as an IoT gateway?', 'Yes, it does the job of an industrial IoT gateway: it connects machines to a network. It also processes the data on site before sending it on, which is what "edge" means.'),
+    ('Does it work on old machines?', 'Yes. Machines with no data port are connected through simple signals: a light, a part counter or a clip-on current sensor.'),
+    ('Do I need to change my machine programs?', 'No. The Edge AI Accelerator only reads data. It does not change machine programs or settings.'),
+    ('How many machines can one box connect?', 'It depends on your machines and how close together they are. We plan this with you during the Pilot PoV.'),
+    ('Does it need internet?', 'A steady internet connection keeps your dashboard and alerts live. Data can be stored in the cloud or on a local server at your factory.'),
+    ('What AI does it run?', 'The Yantra24x7 team shows you exactly what the Edge AI Accelerator does on your machines during a live call.')],
+  schema=['Product'], cta=('Will it work on your machines?', 'Book a Pilot PoV. On a 30-minute call and one on-site check, we show you how your machines connect and what they could tell you.'))
+
+# ---------------------------------------------------------------- 11 Integrations
+page(path='integrations', crumbs=[('Integrations', None)],
+  title='Machine Integrations: FANUC, MTConnect, OPC UA | Yantra24x7',
+  desc='Yantra24x7 connects FANUC, MTConnect, OPC UA, Euromap and Modbus machines, and old machines through simple signals. Plus EPICOR, SAP and Tally.',
+  eyebrow='Integrations', h1a='Every machine speaks a language. We speak them all.', h1b='Machine integrations: FANUC, MTConnect, OPC UA, Euromap, Modbus and simple signals.',
+  lead='You do not need to know any of these names. They are the different ways machines share data. The Yantra Connect Edge AI Accelerator picks the right one for each machine, so new and old machines appear on one screen.',
+  btns=[BOOK, ('About the Edge AI Accelerator', '/edge-ai-accelerator')],
+  blocks=[
+    ('h2', 'Which machine connections does Yantra24x7 support?'),
+    ('table', ['Connection', 'What it means in plain words', 'Machines that use it', 'What you see'], [
+      ['<span id="fanuc">FANUC</span>', "FANUC's own data link for its CNC controls. Yantra24x7 is a FANUC Integrator", 'FANUC CNC machines and VMCs', 'Status, parts made, cycle time, spindle load, alarms'],
+      ['<span id="mtconnect">MTConnect</span>', 'A common standard that lets machine tools share data', 'Modern CNC machines', 'Status, run time, stops, parts'],
+      ['<span id="opc-ua">OPC UA</span>', 'A common standard for industrial machines to share data', 'Injection molding machines, robots, newer machines', 'Cycles, status, alarms'],
+      ['<span id="euromap">Euromap 63 or 77</span>', 'The standard for injection molding machines (which one depends on the machine)', 'Injection molding machines', 'Shots, cycle time, rejects, mold data'],
+      ['<span id="modbus">Modbus</span>', 'A simple, older industrial standard', 'Die casting cells, furnaces, energy meters', 'Cycles, temperatures, power'],
+      ['Digital on/off signals', 'A light or contact that is on or off', 'Older machines, press brakes', 'Running, idle, stopped, strokes'],
+      ['Clip-on current sensor (CT)', 'A sensor around the power cable that shows when the machine is working', 'Any machine with no data port', 'Running or idle, power use']]),
+    ('h2', 'How does Yantra24x7 connect to FANUC machines?'),
+    ('p', 'Yantra24x7 is a FANUC Integrator. The Edge AI Accelerator connects directly to FANUC CNC controls and reads status, parts made, cycle time, spindle load and alarms, live. Nothing on the machine is changed. Older FANUC machines without a data link are connected through simple signals.'),
+    ('h2', 'What if my machine has no data port?'),
+    ('p', 'Then we use the signals every machine gives: a light that is on when it runs, a part counter, or the electric current read by a clip-on sensor. That is enough for live status and part counts on the same screen as your newest machines.'),
+    ('h2', 'Which office software does Yantra24x7 connect to?'),
+    ('p', 'ERP Connect links Yantra24x7 to your office software, so planned and actual output match without anyone typing numbers twice.'),
+    ('table', ['Software', 'What moves between them'], [
+      ['EPICOR', 'Work orders out to the shop floor; parts made and machine time back to the office'],
+      ['SAP', 'Work orders out to the shop floor; parts made and machine time back to the office'],
+      ['Tally', 'Production quantities back to accounts and stock']]),
+    ('p', 'If your software is not listed, ask during the Pilot PoV.'),
+  ],
+  faq_title='Questions about machine connections', faqs=[
+    ('Does Yantra24x7 work with FANUC machines?', 'Yes. Yantra24x7 is a FANUC Integrator and connects directly to FANUC CNC controls, showing status, parts, cycle time, spindle load and alarms live.'),
+    ('What is MTConnect?', 'MTConnect is a common standard that lets machine tools share their data in the same format. Yantra24x7 reads it from modern CNC machines.'),
+    ('What is OPC UA?', 'OPC UA is a common standard that industrial machines use to share data safely. Yantra24x7 reads it from injection molding machines, robots and other newer machines.'),
+    ('Can Yantra24x7 connect machines of different brands?', 'Yes. Each machine connects in its own language, and all of them appear on one dashboard.'),
+    ('Will connecting change my machine programs?', 'No. Yantra24x7 only reads data. It does not change programs or settings.')],
+  cta=('Not sure how your machine connects?', 'Book a Pilot PoV. On a 30-minute call and one on-site check, our engineer finds the right connection for each machine.'))
+
+# ---------------------------------------------------------------- 12 OEE software
+page(path='products/oee-software', crumbs=[('Products', '/products'), ('OEE software', None)], app='Yantra Pulse',
+  title='OEE Software: Automatic Real-Time OEE | Yantra24x7',
+  desc='Yantra Pulse calculates OEE automatically for every machine, shift and line, old machines included. No paper sheets. Book a Pilot PoV.',
+  eyebrow='Yantra Pulse · OEE', h1a='OEE that calculates itself.', h1b='OEE software that shows how well every machine is used, live.',
+  lead='Yantra Pulse reads your machines directly and calculates OEE automatically for every machine, shift and line. Nobody fills in paper sheets, and old machines count too.',
+  btns=[BOOK, ('See production monitoring', '/products/production-monitoring')],
+  blocks=[
+    ('h2', 'What is OEE?'),
+    ('p', 'OEE stands for Overall Equipment Effectiveness. It is one score for how well a machine is used. It multiplies three things: how long the machine ran compared with how long it could have run (availability), how fast it ran compared with its best speed (performance), and how many good parts it made (quality). A perfect score is 100%.'),
+    ('h2', 'How is OEE calculated?'),
+    ('eq', '<span>Availability</span><i>×</i><span>Performance</span><i>×</i><span>Quality</span><i>=</i><b>OEE</b>'),
+    ('p', '<b>Worked example.</b> A machine is planned to run 8 hours but runs 6 hours (availability 75%). In those 6 hours it makes 270 parts, where its best speed would make 300 (performance 90%). 261 of the parts are good (quality about 97%). OEE = 0.75 × 0.90 × 0.97 ≈ 65%.'),
+    ('p', 'The biggest loss in this example is availability: the 2 hours the machine was not running. That is usually where the quickest win is.'),
+    ('h2', 'How does Yantra24x7 calculate OEE?'),
+    ('ol', ['<b>The Edge AI Accelerator reads the machine.</b> It knows when the machine runs, stops and makes a part.',
+            '<b>Yantra Pulse does the maths.</b> Availability, performance and quality are calculated live, for every machine.',
+            '<b>You see it everywhere.</b> On your phone, computer and shop-floor TV, by machine, shift and line.']),
+    ('h2', 'What does the OEE screen show?'),
+    ('ul', ['OEE for each machine, each shift and each line, today and over time.', 'The three parts of OEE, so you know whether the loss is stops, speed or quality.',
+            'The top reasons machines stopped, ranked by lost time.', 'The best and worst machines, so you know where to look first.']),
+    ('h2', 'What should Indian manufacturers look for in OEE software?'),
+    ('ul', ['<b>It must work on old machines.</b> Many Indian shops run machines 20 or 30 years old. Yantra24x7 connects them through simple signals.',
+            '<b>It must handle mixed brands.</b> FANUC, Siemens and local controls on one floor. Yantra24x7 shows all of them on one screen.',
+            '<b>Alerts on the phone people use.</b> Yantra24x7 sends alerts on WhatsApp and email.', '<b>No large upfront cost.</b> You pay as you go.']),
+    ('h2', 'What can you do with OEE once you have it?'),
+    ('p', 'Find your biggest loss, fix it, and watch the score move. Most factories start with stops: once every stop has a reason, the longest ones are easy to see. Then add <a href="/products/machine-health">machine health</a>, <a href="/products/tool-life">tool life</a> and alerts from the same platform. Read the guide: <a href="/resources/what-is-oee">What is OEE?</a>'),
+  ],
+  faq_title='Questions about OEE software', faqs=[
+    ('What is OEE software?', 'OEE software calculates how well each machine is used by combining how long it ran, how fast it ran and how many good parts it made. Yantra Pulse does this automatically from live machine data.'),
+    ('What is a good OEE score?', 'It depends on the machine and the job. Many shops start well below their target when they first measure, because stops were never counted. The first goal is an honest number; the second is to improve it month by month.'),
+    ('Can OEE be measured on old machines?', 'Yes. Yantra24x7 reads simple signals from old machines, such as a light, a part counter or the electric current, so they get an OEE score too.'),
+    ('Do operators have to enter data?', 'No. Running, stopped and part counts come from the machine. Operators only pick a stop reason when asked.'),
+    ('How long until I see OEE?', 'Most factories see live dashboards within about a week of connecting.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 13 Production monitoring
+page(path='products/production-monitoring', crumbs=[('Products', '/products'), ('Production monitoring', None)], app='Yantra Pulse',
+  title='Production Monitoring & Downtime Tracking | Yantra24x7',
+  desc='See every machine live: running, idle or stopped, parts against target and the reason for every stop. Old machines too. Yantra Pulse by Yantra24x7.',
+  eyebrow='Yantra Pulse · Production monitoring', h1a='Every machine, live, old or new.', h1b='Production monitoring and downtime tracking for your whole shop floor.',
+  lead='See which machines are running, idle or stopped right now, how many parts each has made against target, and why every stop happened. Without walking the floor and without paper sheets.',
+  btns=[BOOK, ('See OEE software', '/products/oee-software')],
+  blocks=[
+    ('h2', 'What does production monitoring answer?'),
+    ('h3', 'Is every machine running right now?'), ('p', 'One screen shows every machine as running, idle or stopped, with how long it has been in that state.'),
+    ('h3', 'Are we on target for this shift?'), ('p', 'Parts made against target, machine by machine and line by line, updated as each part is finished.'),
+    ('h3', 'Why did we lose time today?'), ('p', 'Every stop is recorded automatically, with its reason. The longest and most frequent stops are ranked for you.'),
+    ('h2', 'How does Yantra24x7 track downtime?'),
+    ('p', "The Edge AI Accelerator sees the moment a machine stops. Yantra Pulse records the start and end time. The operator picks a reason from a short list on a tablet, or the reason comes from the machine's own alarm. At the end of the shift, you see every stop, how long it lasted and why, without anyone writing it down."),
+    ('h3', 'Common stop reasons you will see'),
+    ('p', 'Waiting for material · Waiting for operator · Tool change · Setup · Breakdown · Quality check · No plan'),
+    ('h2', 'What reports does production monitoring give?'),
+    ('table', ['Report', 'Who uses it', 'What it shows'], [
+      ['Live floor view', 'Supervisor', "Every machine's status right now"], ['Shift report', 'Production manager', 'Parts, stops and OEE for the shift'],
+      ['Downtime report', 'Maintenance, plant head', 'Stops ranked by lost time'], ['Daily summary', 'Owner, management', 'One page on how the plant did today, on the phone']]),
+    ('h2', 'Who gets told when a machine stops?'),
+    ('p', 'Smart Buddy sends the alert on WhatsApp and email. You choose who gets it: the person assigned to the machine, the supervisor or the manager. <a href="/products#p-paperless">See Smart Buddy →</a>'),
+    ('h2', 'What does this look like on a real shift?'),
+    ('p', 'A VMC stops at 2:14 AM, waiting for material. Within seconds the assigned person gets a WhatsApp alert. The stop is recorded with its reason. In the morning, the production manager sees that night shift lost most of its time waiting for material, not to breakdowns, and fixes the material plan instead of calling maintenance.'),
+    ('note', 'Example story. Times are illustrative.'),
+  ],
+  faq_title='Questions about production monitoring', faqs=[
+    ('What is production monitoring software?', 'It shows what every machine is doing, live: running, idle or stopped, how many parts it made against target and why it stopped. Yantra Pulse does this for old and new machines on one screen.'),
+    ('What is downtime tracking?', 'Downtime tracking records every time a machine stops, how long the stop lasted and why. Yantra24x7 records stops automatically; the operator only picks the reason.'),
+    ('Do operators need to enter production counts?', 'No. Part counts come from the machine or from a part counter signal.'),
+    ('Can I see production on my phone?', 'Yes. On your phone, computer and shop-floor TV, with alerts on WhatsApp and email.'),
+    ('Does it work on machines without a network port?', 'Yes. The Edge AI Accelerator reads simple signals from older machines.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 14 Machine health
+page(path='products/machine-health', crumbs=[('Products', '/products'), ('Machine health', None)], app='Yantra Pulse',
+  title='CNC Predictive Maintenance & Machine Health | Yantra24x7',
+  desc='Watch the warning signs inside every CNC machine: servo load, spindle, temperature, fan and battery. Get a warning before it stops, not after.',
+  eyebrow='Yantra Pulse · Machine health', h1a='Know a machine is failing before it stops.', h1b='Machine health monitoring and predictive maintenance for CNC machines.',
+  lead='Yantra Pulse watches the warning signs inside each machine. When a value starts to drift from normal, maintenance gets a warning, so the repair is planned for a break instead of a breakdown in the middle of an order.',
+  btns=[BOOK, ('See production monitoring', '/products/production-monitoring')],
+  blocks=[
+    ('h2', 'What is predictive maintenance?'),
+    ('p', 'Predictive maintenance means fixing a machine based on its real condition, before it breaks, instead of waiting for a breakdown or changing parts on a fixed calendar. It works by watching the signals that change when a part starts to wear.'),
+    ('h2', 'Which warning signs does Yantra24x7 watch?'),
+    ('table', ['Signal', 'What it is, in plain words', 'What a change can mean'], [
+      ['Servo load', 'How hard the motors that move the axes are working', 'A guide or screw is wearing, or something is binding'],
+      ['Spindle load and speed', 'How hard the main cutting motor is working', 'Blunt tools, bearing wear or the wrong cutting settings'],
+      ['Temperature', 'Heat in motors and electronics', 'Cooling or a fan is failing'],
+      ['Fan status', 'Whether cooling fans are running', 'Electronics may overheat'],
+      ['Battery', 'The backup battery that keeps machine settings', 'Settings could be lost if it fails']]),
+    ('h2', 'How does the warning reach maintenance?'),
+    ('ol', ['<b>Normal is learned.</b> Yantra Pulse records how each signal normally behaves on that machine.', '<b>Drift is spotted.</b> When a value moves away from normal and stays there, it is flagged.',
+            '<b>The right person is told.</b> Smart Buddy sends a warning on WhatsApp and email to maintenance, with the machine, the signal and since when.']),
+    ('p', 'In one example, the warning came 3 days before the machine would have stopped.'),
+    ('h2', 'What changes when you watch machine health?'),
+    ('ul', ['Repairs are planned for breaks and weekends, not in the middle of an order.', 'Spare parts are ordered before they are urgent.',
+            'Maintenance spends less time walking the floor and more time fixing what matters.', 'Machine history is recorded, so repeat problems are easy to see.']),
+    ('p', 'Related: <a href="/products/tool-life">Tool life management →</a>'),
+  ],
+  faq_title='Questions about machine health monitoring', faqs=[
+    ('What is machine health monitoring?', 'It watches signals inside a machine, such as motor load, temperature and battery, and warns maintenance when they drift from normal.'),
+    ('Is predictive maintenance the same as preventive maintenance?', "No. Preventive maintenance changes parts on a fixed schedule. Predictive maintenance acts on the machine's real condition, so parts are changed when needed, not too early or too late."),
+    ('Which machines does it work on?', 'CNC machines with controls that share data, such as FANUC controls. Older machines can be monitored for running status and current.'),
+    ('Does it need extra sensors?', 'For CNC machines that share data, the signals come from the control itself. Other machines may need a sensor; we check this during the Pilot PoV.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 15 Energy monitoring
+page(path='products/energy-monitoring', crumbs=[('Products', '/products'), ('Energy monitoring', None)], app='Yantra Pulse',
+  title='Machine Energy Monitoring: Cost per Part | Yantra24x7',
+  desc='Measure the power each machine uses and the energy cost of every part. Find machines left running idle. Energy meter or clip-on sensor.',
+  eyebrow='Yantra Pulse · Energy', h1a='The energy cost of every part.', h1b='Machine energy monitoring that shows power per machine and per part.',
+  lead='Yantra Pulse measures the power each machine uses and divides it by the parts it made. You see which machines and jobs cost the most to run, and which machines burn power while doing nothing.',
+  btns=[BOOK, ('See production monitoring', '/products/production-monitoring')],
+  blocks=[
+    ('h2', 'Why measure energy per part?'),
+    ('p', 'Your power bill tells you what the whole factory used last month. It does not tell you which machine, job or shift caused it. Energy per part does. It shows the real cost of each job, so you can price it correctly and see when a machine is using more power than it should.'),
+    ('h2', 'How is energy per part calculated?'),
+    ('eq', '<span>Power used</span><i>÷</i><span>Good parts made</span><i>=</i><b>Energy per part</b>'),
+    ('p', '<b>Example.</b> A machine uses 25 kWh in a shift and makes 80 parts. 25 ÷ 80 is about 0.31 kWh per part. If the same job on another machine uses 0.45 kWh per part, you know which machine to give that job to.'),
+    ('h2', 'How does Yantra24x7 measure machine power?'),
+    ('p', "With an energy meter on the machine, or a clip-on current sensor around its power cable. The Edge AI Accelerator reads the value and Yantra Pulse matches it with the machine's status and part count. Meters that share data over <a href=\"/integrations#modbus\">Modbus</a> can usually be read directly."),
+    ('h2', 'What waste does energy monitoring show?'),
+    ('ul', ['<b>Idle power:</b> machines left on with nothing to make, during breaks or between shifts.', '<b>Slow jobs:</b> jobs that use more power per part on one machine than another.',
+            '<b>Drifting machines:</b> a machine using more power for the same job than last month, which can be an early sign of wear.']),
+  ],
+  faq_title='Questions about energy monitoring', faqs=[
+    ('What is machine energy monitoring?', 'It measures how much electric power each machine uses, live, and links it to what the machine was doing and how many parts it made.'),
+    ('What equipment is needed?', 'An energy meter on the machine or a clip-on current sensor around its power cable. We check which fits during the Pilot PoV.'),
+    ('Can I see energy per job?', 'Yes. Because power is matched with part counts, you see energy per part for each job and machine.'),
+    ('Does it work with my existing energy meters?', 'Meters that share data over Modbus can usually be read directly. We confirm this during the Pilot PoV.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 16 Tool life
+page(path='products/tool-life', crumbs=[('Products', '/products'), ('Tool life', None)], app='Yantra Pulse',
+  title='Tool Life Management System for CNC | Yantra24x7',
+  desc='Count how much every CNC tool has been used and get a warning before it wears out. Change tools on data, not guesswork. Less scrap, fewer breakages.',
+  eyebrow='Yantra Pulse · Tool life', h1a='Change tools on data, not guesswork.', h1b='Tool life management for CNC machines.',
+  lead='Yantra Pulse counts how much each tool has been used and warns the operator before it wears out. Tools are changed at the right time: not too early, which wastes money, and not after they break, which wastes parts.',
+  btns=[BOOK, ('See machine health', '/products/machine-health')],
+  blocks=[
+    ('h2', 'What is tool life management?'),
+    ('p', 'Every cutting tool can make a certain number of parts, or cut for a certain time, before it is worn out. That is its tool life. Tool life management means tracking how much of that life each tool has used, so it is replaced at the right moment.'),
+    ('h2', 'How does Yantra24x7 track tool life?'),
+    ('ol', ['<b>Set the life.</b> For each tool, enter how many parts or minutes it should last.', '<b>Count use automatically.</b> Yantra Pulse counts parts and cutting time from the machine.',
+            "<b>Warn before the end.</b> The operator gets a warning at 85% of the tool's life, so the change is planned."]),
+    ('h2', 'What problems does tool life tracking fix?'),
+    ('table', ['Problem', 'What happens today', 'With tool life tracking'], [
+      ['Tool breaks mid-cut', 'Scrap part, possible machine damage, lost hours', 'Warning before the end of its life'],
+      ['Tool changed too early', 'Good tools thrown away', 'Changed when the count says so'],
+      ['Different habits per shift', 'Each operator guesses differently', 'One rule for every shift'],
+      ['No record', 'Nobody knows which tools last longest', 'Tool history for every machine']]),
+  ],
+  faq_title='Questions about tool life management', faqs=[
+    ('When should a CNC tool be changed?', 'When it reaches its tool life: the number of parts or cutting minutes it can do before it wears out. Yantra24x7 warns at 85% so the change can be planned.'),
+    ('Does tool life tracking need new hardware?', 'No new tool holders are needed. Part counts and cutting time come from the machine.'),
+    ('Can tool life be set per tool?', "Yes. Each tool has its own life, based on your own experience or the tool maker's advice."),
+    ('Does it work with FANUC machines?', 'Yes. Yantra24x7 connects directly to FANUC CNC controls.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 17 Part traceability
+page(path='products/part-traceability', crumbs=[('Products', '/products'), ('Part traceability', None)], app='Yantra TraceGuard',
+  title='Part Traceability Software with Interlock | TraceGuard',
+  desc='Yantra TraceGuard records how every part was made and stops the machine if a step is skipped. Find any part or batch in minutes.',
+  eyebrow='Yantra TraceGuard · Part traceability', h1a='Trace every part. Stop every skipped step.', h1b='Part traceability software with a machine interlock.',
+  lead='Yantra TraceGuard keeps a full record of how every part was made: which machine, when, with which settings and which inspection result. If a required step is skipped, the next machine will not start the part. When a customer calls about a bad part, you find it, and every part like it, in minutes.',
+  btns=[BOOK, ('Watch the traceability film', '/products#film')],
+  blocks=[
+    ('h2', 'What is part traceability?'),
+    ('p', 'Part traceability means being able to find the full history of any part you made: which material, which machine, which operator and settings, and which checks it passed. With it, a complaint about one part becomes a quick search, not a week of digging through paper.'),
+    ('h2', 'What is a digital birth certificate?'),
+    ('p', "It is the complete record of one part, stored against a code marked directly on the part (a DPM code, short for direct part marking). Every step adds a line: machine, time, settings, inspection result. Scan the code, and the part's whole history appears."),
+    ('table', ['Step', 'Recorded'], [['Marking', 'Part code, material batch, time'], ['Machining', 'Machine, program, operator, cycle time, key settings'],
+      ['Inspection', 'Result from the camera check (AOI) or gauge'], ['Dispatch', 'Customer order and date']]),
+    ('p', 'AOI means automated optical inspection: a camera checks each part and rejects a bad one.'),
+    ('h2', 'What is poka-yoke, and how does the interlock work?'),
+    ('p', "Poka-yoke means mistake-proofing. Yantra TraceGuard checks each part's record before the next step. If a required step was skipped or a check failed, the next machine will not start the part until the step is done. The mistake is stopped inside your plant, not found at your customer."),
+    ('h2', 'Can I trace a whole batch or lot?'),
+    ('p', "Yes. Every part's record carries its batch or lot. If one part fails, you can list every part from the same batch, the same machine or the same shift in minutes, and hold only those, not the whole shipment."),
+    ('h2', 'Does part traceability help with audits?'),
+    ('p', 'Yes. Yantra TraceGuard helps you keep the part records that IATF 16949 (auto), AS9100 (aerospace) and ISO 13485 (medical devices) audits ask for, in one searchable place instead of paper files. <a href="/compliance/iatf-16949-traceability">IATF 16949 traceability →</a>'),
+    ('h2', 'Does it check that the right program was used?'),
+    ('p', "Yes. Part program management (Yantra Vault) is part of Yantra TraceGuard: only the approved CNC program reaches the machine, and the program version is recorded on each part's birth certificate. <a href=\"/products/yantra-vault\">Yantra Vault →</a>"),
+  ],
+  faq_title='Questions about part traceability', faqs=[
+    ('What is part traceability software?', "It keeps a record of how each part was made and lets you find any part's history, or a whole batch, in minutes. Yantra TraceGuard links the record to a code marked on the part."),
+    ('What is a DPM code?', 'DPM stands for direct part marking: a small code marked onto the part itself, so it can be scanned at every step.'),
+    ('Can the system stop a bad part?', 'Yes. If a required step was skipped or a check failed, the next machine will not start the part until the step is done.'),
+    ('Does TraceGuard make us IATF 16949 certified?', 'No software can certify you. TraceGuard helps you keep the part records the audit asks for.'),
+    ('Can I trace parts across several machines?', 'Yes. Each machine adds its line to the same part record.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 18 Yantra Vault
+page(path='products/yantra-vault', crumbs=[('Products', '/products'), ('Yantra Vault', None)], app='Yantra TraceGuard',
+  title='CNC Program Management & DNC Vault | Yantra Vault',
+  desc='Keep every approved CNC program in one safe place, with versions and backups. Compare versions and make sure only the right program reaches the machine.',
+  eyebrow='Yantra TraceGuard · Yantra Vault', h1a='Every CNC program, versioned and safe.', h1b='CNC program management with Yantra Vault.',
+  lead='Yantra Vault keeps every approved CNC program in one place, with every version and a backup. Only the approved program reaches the machine, so a wrong or old program never cuts a batch of parts.',
+  btns=[BOOK, ('See part traceability', '/products/part-traceability')],
+  blocks=[
+    ('h2', 'What is CNC program management?'),
+    ('p', 'A CNC program is the set of instructions (often called G-code) that tells the machine how to cut a part. Program management means storing these programs safely, keeping track of every change, and sending the right version to the right machine. Sending programs from a computer to a machine is often called DNC (direct numerical control).'),
+    ('h2', 'What problems does Yantra Vault prevent?'),
+    ('table', ['Problem', 'What happens today', 'With Yantra Vault'], [
+      ['Old program used', 'A batch is cut to an old drawing', 'Only the approved version can be sent'],
+      ['Program lost', 'A PC or USB stick fails; the program is gone', 'Every program is backed up'],
+      ['Unknown change', 'Someone edited a program; nobody knows what changed', 'Two versions compared line by line'],
+      ['No record', 'An auditor asks which program made a part', "The program version is on each part's record"]]),
+    ('h2', 'How does Yantra Vault work?'),
+    ('ol', ['<b>Store.</b> Approved programs are uploaded once, with part number and revision, for example O1023_FLANGE_REV-B.', '<b>Approve.</b> A change creates a new version; it is used only after approval.',
+            '<b>Send.</b> The machine receives the approved version.', "<b>Record.</b> The version used is saved on the part's digital birth certificate in Yantra TraceGuard."]),
+  ],
+  faq_title='Questions about Yantra Vault', faqs=[
+    ('What is Yantra Vault?', "Yantra Vault is Yantra24x7's CNC program management module, part of Yantra TraceGuard. It stores approved programs with versions and backups and makes sure the right one reaches the machine."),
+    ('What is DNC?', 'DNC stands for direct numerical control: sending CNC programs from a computer to a machine instead of carrying them on a USB stick.'),
+    ('Can I compare two versions of a program?', 'Yes. Yantra Vault shows two versions side by side, line by line.'),
+    ('Does Yantra Vault work with FANUC machines?', 'Yes. Yantra24x7 connects directly to FANUC CNC controls.')],
+  schema=['SoftwareApplication'])
+
+# ---------------------------------------------------------------- 19 CNC
+page(path='machines/cnc', crumbs=[('Machines', '/solution#machines'), ('CNC', None)],
+  title='CNC Machine Monitoring Software for FANUC | Yantra24x7',
+  desc='Monitor every CNC machine and VMC live: status, parts, cycle time, spindle load and alarms. FANUC, MTConnect and old machines. Made in India.',
+  eyebrow='Machines · CNC and VMC', h1a='CNC monitoring, any control, any age.', h1b='CNC machine monitoring software for FANUC, modern and old machines.',
+  lead='See every CNC machine and VMC on one live screen: running, idle or stopped, parts made, cycle time, spindle load and alarms. FANUC controls connect directly. Old machines with no data port connect through simple signals. Nothing is replaced.',
+  btns=[BOOK, ('Will it work on my machine?', '/machine-check')], img=('/img/machines/cnc.webp', 'CNC machine connected to the Yantra Connect Edge AI Accelerator', 1000, 640),
+  blocks=[
+    ('h2', 'What does CNC machine monitoring show?'),
+    ('table', ['You see', 'Why it matters'], [['Running, idle or stopped', 'Spot waiting machines the moment they stop'], ['Parts made against target', 'Know during the shift if you will hit the plan'],
+      ['Cycle time', 'See when a job runs slower than it should'], ['Spindle load', 'Spot blunt tools and wrong settings'],
+      ['Alarms', 'Know which alarm stopped the machine, and how often'], ['OEE', 'One score for how well each machine is used']]),
+    ('h2', 'Which CNC controls does Yantra24x7 connect to?'),
+    ('ul', ['<b>FANUC.</b> Yantra24x7 is a FANUC Integrator and connects directly to FANUC CNC controls.', '<b>Other modern controls</b> that share data through MTConnect or OPC UA.',
+            '<b>Older CNC machines</b> with no data port, through simple signals: a light, a part counter or a clip-on current sensor.']),
+    ('p', '<a href="/integrations">See all integrations →</a>'),
+    ('h2', 'Can you monitor an old CNC machine?'),
+    ('p', 'Yes. Many shops still run CNC machines that are 20 or 30 years old. The Yantra Connect Edge AI Accelerator reads the signals every machine gives, so even these machines show live status and part counts next to your newest ones.'),
+    ('h2', 'CNC machine monitoring for Indian machine shops'),
+    ('p', 'Indian shops often run a mix of old and new machines, several control brands, and two or three shifts with lean staff. Yantra24x7 was built in Coimbatore for exactly this: old machines connect too, every brand lands on one screen, alerts arrive on WhatsApp, and there is no large upfront payment.'),
+    ('h2', 'What else can you do once CNC machines are connected?'),
+    ('ul', ['Track <b>tool life</b> and change tools before they break. <a href="/products/tool-life">Tool life →</a>', 'Watch <b>machine health</b> and plan repairs before breakdowns. <a href="/products/machine-health">Machine health →</a>',
+            'Keep <b>CNC programs</b> safe and approved with Yantra Vault. <a href="/products/yantra-vault">Yantra Vault →</a>', 'Trace <b>every part</b> with Yantra TraceGuard. <a href="/products/part-traceability">Part traceability →</a>']),
+    ('h2', 'What results do CNC shops report?'),
+    ('quote', 'Glider Tech Automation reports that production and machine utilization improved by 20% with Yantra24x7.', 'Reported by Glider Tech Automation'),
+  ],
+  faq_title='Questions about CNC machine monitoring', faqs=[
+    ('What is CNC machine monitoring?', 'It shows what every CNC machine is doing, live: running, idle or stopped, parts made, cycle time and alarms, so problems are fixed during the shift.'),
+    ('Does it work with FANUC?', 'Yes. Yantra24x7 is a FANUC Integrator and connects directly to FANUC CNC controls.'),
+    ('Can I monitor CNC machines from different brands together?', 'Yes. Every brand appears on the same dashboard.'),
+    ('Will monitoring change my CNC programs?', 'No. Yantra24x7 only reads data from the machine.'),
+    ('How fast can CNC monitoring go live?', 'Most factories see live dashboards within about a week, starting with a Pilot PoV on one machine.')],
+  schema=['Service'])
+
+# ---------------------------------------------------------------- 20 Injection molding
+page(path='machines/injection-molding', crumbs=[('Machines', '/solution#machines'), ('Injection molding', None)],
+  title='Injection Molding Machine Monitoring System | Yantra24x7',
+  desc='Monitor every injection molding machine live: shots, cycle time, stops and rejects, mold by mold. OPC UA and Euromap, plus older machines.',
+  eyebrow='Machines · Injection molding', h1a='Every cycle, every mold, every reject.', h1b='Injection molding machine monitoring, live.',
+  lead='See every injection molding machine on one screen: running or stopped, shots and cycle time, rejects, and which mold is on which machine. Newer machines connect through OPC UA or Euromap; older ones through simple signals.',
+  btns=[BOOK, ('See all integrations', '/integrations')], img=('/img/machines/injection-molding.webp', 'Injection molding machine connected to the Yantra Connect Edge AI Accelerator', 1000, 640),
+  blocks=[
+    ('h2', 'What does injection molding monitoring show?'),
+    ('table', ['You see', 'Why it matters'], [['Running, idle or stopped', 'Catch a stopped machine at once'], ['Shots and cycle time', 'See when a cycle runs longer than it should'],
+      ['Rejects', 'Spot a mold or machine making bad parts'], ['Mold on machine', 'Know which mold ran where, and for how many shots'], ['OEE', 'One score per machine and per mold']]),
+    ('h2', 'How does Yantra24x7 connect to injection molding machines?'),
+    ('p', 'Newer machines share data through OPC UA or Euromap (63 or 77, depending on the machine). Older machines connect through simple signals such as a cycle signal or a clip-on current sensor. All of them appear on the same screen. <a href="/integrations">See Integrations →</a>'),
+    ('h2', 'What problems does it solve for molders?'),
+    ('ul', ['<b>Long cycles nobody notices:</b> a few seconds extra per shot adds up to hours a week.', '<b>Mold changes that take too long:</b> setup time is recorded for every change.',
+            '<b>Rejects found late:</b> a rise in rejects on one machine or mold shows up during the shift.', '<b>No mold history:</b> shot counts per mold help plan mold maintenance.']),
+  ],
+  faq_title='Questions about injection molding monitoring', faqs=[
+    ('Which connection does my injection molding machine use?', 'Most newer machines use OPC UA or Euromap 63 or 77. Older machines use simple signals. We check during the Pilot PoV.'),
+    ('Can I track shots per mold?', 'Yes. Shots are counted for each mold, so you know its usage and when maintenance is due.'),
+    ('Does Yantra24x7 change machine settings?', 'No. It only reads data.'),
+    ('Is this the same as rotomolding monitoring?', 'No. Rotomolding is a different process with its own tools, RotoSight and PiatIQ. See the rotomolding page.')])
+
+# ---------------------------------------------------------------- 21 Rotomolding hub
+page(path='rotomolding', crumbs=[('Rotomolding', None)],
+  title='Rotomolding Monitoring Software: RotoSight & PiatIQ',
+  desc='Monitor every arm and cycle of your rotomolding machines and measure the air temperature inside the mold. RotoSight and PiatIQ by Yantra24x7.',
+  eyebrow='For rotomolders', h1a='Every arm, every cycle, every pound of gas.', h1b='Rotomolding monitoring with RotoSight and PiatIQ.',
+  lead='RotoSight shows what every arm of your rotomolding machine is doing. PiatIQ measures the air temperature inside the mold. Together they show when each cycle is done, so you stop heating at the right moment and cut rejects and gas.',
+  btns=[BOOK, ('Rotomolding ROI calculator', '/rotomolding-roi'), ('Call our US team +1 313 486 9697', 'tel:+13134869697')], img=('/img/machines/rotomolding.webp', 'Rotomolding machine monitored with RotoSight', 1000, 640),
+  blocks=[
+    ('h2', 'What are RotoSight and PiatIQ?'),
+    ('h3', 'RotoSight: the plant'),
+    ('p', 'IoT monitoring for rotomolding plants. A small box on the machine reads every arm and every stage: heating, cooling and unloading. It shows weight balancing, gas and energy per cycle, rejects and cost per part, with a daily report. <a href="/rotosight">About RotoSight →</a>'),
+    ('h3', 'PiatIQ: inside the mold'),
+    ('p', 'A wireless logger placed inside the mold. It records the air temperature through the whole heating and cooling cycle, including the hottest point (PIAT). Each cycle is compared with a golden sample: the record from one good, approved part. <a href="/piatiq">About PiatIQ →</a>'),
+    ('h2', 'What is PIAT, and why does it matter?'),
+    ('p', 'PIAT stands for peak internal air temperature: the hottest air temperature reached inside the mold during a cycle. It shows whether the plastic has fully melted and formed a good part. Too low and parts are weak or bubbly; too high and you waste gas and can damage the plastic. Measuring PIAT on every cycle lets you heat for exactly as long as needed.'),
+    ('h2', 'How do RotoSight and PiatIQ cover the whole cycle?'),
+    ('ol', ['<b>Balance.</b> RotoSight shows whether arms are loaded evenly.', '<b>Heat.</b> PiatIQ tracks the air temperature inside the mold; RotoSight tracks oven time and gas.',
+            '<b>Cut-off.</b> Heating stops when PIAT is reached, not on a fixed timer.', '<b>Cool.</b> Cooling time is recorded for each arm.',
+            '<b>Unload and check.</b> Rejects are logged against the arm, mold and cycle.', '<b>Report.</b> A daily report shows cycles, rejects, gas and cost per part.']),
+    ('h2', 'Where do rotomolders save money?'),
+    ('ul', ['<b>Gas:</b> no more heating past the point the part is done.', '<b>Rejects:</b> under-cooked and over-cooked parts are caught by temperature, not by guesswork.',
+            '<b>Cycle time:</b> slow arms and stages are visible during the shift.', '<b>Proof for customers:</b> a temperature record for every part.']),
+    ('h2', 'Who supports rotomolders in the US?'),
+    ('p', 'Our office in Farmington Hills, Michigan (31700 West Thirteen Mile Road, Suite 205) supports rotomolders across North America. We showed RotoSight and PiatIQ live at Rotoplas 2026 in New Orleans. Call <a href="tel:+13134869697">+1 313 486 9697</a> or book a Pilot PoV.'),
+  ],
+  faq_title='Questions about rotomolding monitoring', faqs=[
+    ('What is rotomolding monitoring?', 'It tracks what every arm of a rotomolding machine is doing, cycle by cycle, with gas, energy, rejects and cost per part on one screen.'),
+    ('What does PiatIQ measure?', 'The air temperature inside the mold throughout the cycle, including the peak (PIAT).'),
+    ('Does RotoSight work with older rotomolding machines?', 'Yes. The sensors needed depend on the machine; we check during the Pilot PoV.'),
+    ('Can I see the tools before buying?', 'Yes. Book a Pilot PoV or call our US team for an online demo.')],
+  schema=['RotoProducts'])
+
+# ---------------------------------------------------------------- 22 Press brake + die casting
+page(path='machines/press-brake', crumbs=[('Machines', '/solution#machines'), ('Press brakes', None)],
+  title='Press Brake Monitoring: Strokes and Stops | Yantra24x7',
+  desc='Count strokes, see stops and status for every press brake, live. Works through simple signals and a clip-on sensor. No machine changes.',
+  eyebrow='Machines · Press brakes', h1a='Every stroke counted.', h1b='Press brake monitoring for sheet-metal shops.',
+  lead='Most press brakes do not share data, but they do give simple signals. Yantra24x7 counts strokes, shows status and records stops for every press brake, using on/off signals and a clip-on current sensor.',
+  btns=[BOOK, ('See all integrations', '/integrations')], img=('/img/machines/press-brake.webp', 'Press brake connected to the Yantra Connect Edge AI Accelerator', 1000, 640),
+  blocks=[
+    ('h2', 'What does press brake monitoring show?'),
+    ('ul', ['Strokes per shift and per job.', 'Running, idle or stopped, live.', 'Setup and tool-change time between jobs.']),
+    ('h2', 'How does Yantra24x7 connect to a press brake?'),
+    ('p', 'With digital on/off signals and a clip-on current sensor around the power cable. Nothing on the machine is changed.'),
+    ('h2', 'Where do press brake shops lose time?'),
+    ('p', 'Setups between small batches, waiting for parts from punching or cutting, and waiting for drawings. Strokes and stops together show which one costs most.'),
+  ],
+  faq_title='Questions about press brake monitoring', faqs=[
+    ('Can old press brakes be monitored?', 'Yes. Simple signals are enough for strokes and status.'),
+    ('Can I see setup time?', 'Yes. The time between the last stroke of one job and the first of the next is recorded.')])
+
+page(path='machines/die-casting', crumbs=[('Machines', '/solution#machines'), ('Die casting', None)],
+  title='Die Casting Machine Monitoring | Yantra24x7',
+  desc='Monitor cycles and stops for every die casting cell, across every shift. Modbus or a signal box. See where casting time is lost.',
+  eyebrow='Machines · Die casting', h1a='Every cycle, every cell, every shift.', h1b='Die casting machine monitoring.',
+  lead='Yantra24x7 records cycles and stops for every die casting cell across every shift, so you see where casting time is lost and which cells need attention.',
+  btns=[BOOK, ('See all integrations', '/integrations')], img=('/img/machines/die-casting.webp', 'Die casting cell connected to the Yantra Connect Edge AI Accelerator', 1000, 640),
+  blocks=[
+    ('h2', 'What does die casting monitoring show?'),
+    ('ul', ['Cycles per shift and cycle time per cell.', 'Running, idle or stopped, live.', 'Stops and their reasons: die change, cleaning, waiting for metal, breakdowns.']),
+    ('h2', 'How does Yantra24x7 connect to a die casting cell?'),
+    ('p', 'Through Modbus where the cell supports it, or a signal box on older cells. <a href="/integrations#modbus">Integrations →</a>'),
+    ('h2', 'Where do die casting cells lose time?'),
+    ('p', 'Die changes, die cleaning and waiting for metal are the usual causes. Recording each stop shows which one to fix first.'),
+  ],
+  faq_title='Questions about die casting monitoring', faqs=[
+    ('Can Yantra24x7 count die casting cycles?', 'Yes, for each cell, across every shift.'),
+    ('Does it work on older cells?', 'Yes, through a signal box.')])
+
+# ---------------------------------------------------------------- 23 Industries
+# Moved to scripts/ind_content.py + scripts/industries-build.py (1 Dec 2026 rewrite).
+
+# ---------------------------------------------------------------- 24 Compliance
+def comp(slug, std, title, desc, eyebrow, h1a, h1b, lead, what, records_h, records, how, faqs):
+    page(path='compliance/' + slug, crumbs=[('Compliance', '/products/part-traceability'), (std + ' traceability', None)], title=title, desc=desc,
+         eyebrow=eyebrow, h1a=h1a, h1b=h1b, lead=lead, btns=[BOOK, ('See part traceability', '/products/part-traceability')],
+         blocks=[('h2', 'What is ' + std + '?'), ('p', what), ('h2', records_h), ('ul', records), ('h2', 'How does Yantra24x7 keep these records?'), ('p', how),
+                 ('h2', 'Does Yantra24x7 make us ' + std + ' certified?'),
+                 ('p', 'No. Certification comes from an audit of your whole quality system. Yantra24x7 helps you keep the part and process records the audit looks at.')],
+         faq_title='Questions about ' + std + ' traceability', faqs=faqs)
+
+comp('iatf-16949-traceability', 'IATF 16949', 'IATF 16949 Traceability Records Made Simple | Yantra24x7',
+  'What part and process records IATF 16949 audits ask auto suppliers for, in plain words, and how Yantra TraceGuard keeps them from the machine.',
+  'Compliance · Auto', 'IATF 16949 traceability, made simple.', 'How auto suppliers keep the part records IATF 16949 audits ask for.',
+  'IATF 16949 is the quality standard for the automotive supply chain. Auditors and vehicle makers expect suppliers to trace parts and show how they were made. Yantra TraceGuard records this from the machine itself, so the records are complete and quick to find.',
+  'IATF 16949 is the international quality management standard for companies that make parts for vehicles. Most vehicle makers expect their suppliers to follow it.',
+  'What traceability records do IATF 16949 audits usually ask for?',
+  ['Which material batch went into a part or lot.', 'Which machine, process and settings made it, and when.', 'Which inspections it passed.', 'Where it was shipped, so affected parts can be found fast if there is a problem.'],
+  'Each part or lot gets a code. Every machine and inspection step adds its line automatically: machine, time, program, settings, result. If a required step is missed, the interlock stops the part from moving on. When an auditor or customer asks, you search one code and see the whole history.',
+  [('What is the fastest way to start?', 'Start with the machine or line your customer audits most, during a Pilot PoV.'),
+   ('Can records be exported for an audit?', "Yes, a part's or batch's history can be shown on screen or exported.")])
+
+comp('as9100-traceability', 'AS9100', 'AS9100 Part Traceability for Aerospace | Yantra24x7',
+  'What part records AS9100 audits ask aerospace suppliers for, in plain words, and how Yantra TraceGuard and Yantra Vault keep them.',
+  'Compliance · Aerospace', 'AS9100 records for every critical part.', 'How aerospace suppliers keep the part records AS9100 audits ask for.',
+  'AS9100 is the quality standard for aviation, space and defense suppliers. Customers expect a full history of each critical part. Yantra TraceGuard and Yantra Vault record it from the machine.',
+  'AS9100 is the international quality management standard for the aviation, space and defense industries.',
+  'What part records do AS9100 audits usually ask for?',
+  ['The history of each critical part: machine, operator, time and settings.', 'The program revision that made it.', 'Inspection results.', 'Proof that changes to programs were approved.'],
+  "Yantra TraceGuard records each step against the part's code. Yantra Vault records which approved program version ran. Both appear on the part's digital birth certificate.",
+  [('Can program approvals be shown to an auditor?', 'Yes. Yantra Vault keeps every version and its approval.')])
+
+comp('iso-13485-traceability', 'ISO 13485', 'ISO 13485 Traceability for Medical Devices | Yantra24x7',
+  'What batch and part records ISO 13485 audits ask medical device makers for, in plain words, and how Yantra24x7 keeps them without paper.',
+  'Compliance · Medical devices', 'ISO 13485 batch records, without paper.', 'How medical device makers keep the records ISO 13485 audits ask for.',
+  'ISO 13485 is the quality standard for medical device makers. It asks for clear records of how each batch was made. Yantra24x7 records them from the machine, so they are complete and quick to search.',
+  'ISO 13485 is the international quality management standard for companies that design and make medical devices.',
+  'What batch records do ISO 13485 audits usually ask for?',
+  ['Which machine, process and settings made each batch.', 'Inspection and test results.', 'Which approved work instruction was used.', 'Where each batch went, for fast recalls.'],
+  "Yantra TraceGuard records each step against the batch and part code. Smart Buddy's digital shop floor shows approved work instructions at the machine and records approvals with the time.",
+  [('Can we find every part from one batch for a recall?', 'Yes, in minutes.')])
+
+# ---------------------------------------------------------------- 25 Customer stories hub
+page(path='customer-stories', crumbs=[('Customer stories', None)],
+  title='Customer Results: OEE, Downtime & Traceability | Yantra24x7',
+  desc='Real results from manufacturers using Yantra24x7: more output from the same machines, fewer stops and every part traced. Read their stories.',
+  eyebrow='Customer stories', h1a='Results from the shop floor.', h1b='Customer stories from manufacturers using Yantra24x7.',
+  lead='Manufacturers in India and the US use Yantra24x7 to win back lost hours, stop bad parts and see every machine live. Here is what they found, in their own words and numbers.',
+  btns=[BOOK],
+  blocks=[
+    ('h2', 'What results do manufacturers report?'),
+    ('story', 'Glider Tech Automation', 'Precision engineering', '20%', 'Production and machine utilization improved by 20% with Yantra24x7.', 'Reported by Glider Tech Automation'),
+    ('note', 'More customer stories are added here as each customer approves its numbers.'),
+    ('h2', 'Trusted by 150+ manufacturers'),
+    ('logos',),
+  ], faqs=[])

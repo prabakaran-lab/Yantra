@@ -1,0 +1,22 @@
+node_modules
+dist
+data/registrations.json
+
+data/meetings.json
+data/contacts.json
+data/applications.json
+
+# secrets and visitor data: never commit
+.env
+data/*
+!data/.gitkeep
+
+# local-only: backups, raw photo dumps, big source media, tooling
+deploy/
+Yantra - Images-*/
+/*.png
+/*.mp4
+.claude/
+.netlify/
+.vscode/
+*.log
