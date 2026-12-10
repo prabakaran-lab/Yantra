@@ -1,6 +1,7 @@
 import { MailService } from './mail.service';
 import { Body, Controller, Injectable, Post } from '@nestjs/common';
-import { IsEmail, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsWorkEmail } from './work-email';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 
@@ -8,7 +9,7 @@ export class CareerDto {
   @IsString() @MinLength(2) @MaxLength(80)
   name: string;
 
-  @IsEmail()
+  @IsWorkEmail({ allowPersonal: true })
   email: string;
 
   @IsString() @MinLength(5) @MaxLength(30)

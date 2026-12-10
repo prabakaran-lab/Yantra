@@ -1,4 +1,5 @@
-import { IsEmail, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, MinLength } from 'class-validator';
+import { IsWorkEmail } from './work-email';
 import { Type } from 'class-transformer';
 
 export const MACHINE_TYPES = ['Rotomoulding', 'Injection moulding', 'CNC machining and sheet metal', 'Other'];
@@ -11,7 +12,7 @@ export class MeetingDto {
   @IsString() @MinLength(2) @MaxLength(120)
   company: string;
 
-  @IsEmail()
+  @IsWorkEmail()
   email: string;
 
   @IsOptional() @IsString() @MaxLength(30)

@@ -1,5 +1,6 @@
 import { Body, Controller, Injectable, Post } from '@nestjs/common';
-import { IsEmail, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsWorkEmail } from './work-email';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { MailService } from './mail.service';
@@ -20,7 +21,7 @@ export class ImtexBookingDto {
   @IsOptional() @IsString() @MaxLength(120)
   company?: string;
 
-  @IsEmail() @MaxLength(160)
+  @IsWorkEmail() @MaxLength(160)
   email: string;
 
   @IsString() @MinLength(5) @MaxLength(30)

@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
-import { IsEmail, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
+import { IsWorkEmail } from '../work-email';
 import type { Request, Response } from 'express';
 import { ChatService } from './chat.service';
 
@@ -14,7 +15,7 @@ export class ChatContactDto {
   @IsString() @Matches(SID) sessionId: string;
   @IsString() @MinLength(2) @MaxLength(120) name: string;
   @IsString() @MinLength(6) @MaxLength(30) phone: string;
-  @IsOptional() @IsEmail() @MaxLength(200) email?: string;
+  @IsOptional() @IsWorkEmail() @MaxLength(200) email?: string;
   @IsOptional() @IsString() @MaxLength(200) company?: string;
   @IsOptional() @IsString() @MaxLength(200) page?: string;
 }

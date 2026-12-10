@@ -1,5 +1,6 @@
 import { Body, Controller, Injectable, Post } from '@nestjs/common';
-import { IsEmail, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsWorkEmail } from './work-email';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { MailService } from './mail.service';
@@ -10,7 +11,7 @@ export const PURPOSES = ['Reduce idle time and downtime', 'Improve OEE and outpu
 export class RoiLeadDto {
   @IsString() @MinLength(2) @MaxLength(80) name: string;
   @IsOptional() @IsString() @MaxLength(120) company?: string;
-  @IsOptional() @IsEmail() @MaxLength(120) email?: string;
+  @IsOptional() @IsWorkEmail() @MaxLength(120) email?: string;
   @IsString() @MinLength(6) @MaxLength(30) phone: string;
   @IsOptional() @IsIn(PURPOSES) purpose?: string;
   @IsIn(['CNC ROI calculator', 'Rotomolding ROI calculator']) calculator: string;

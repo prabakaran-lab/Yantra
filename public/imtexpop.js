@@ -146,7 +146,12 @@ function tyGo(f, b, x) { var n = String((b && b.name) || '').trim().split(/\s+/)
     d.page = location.pathname;
     var b = form.querySelector('[type=submit]'); b.disabled = true; b.firstChild.nodeValue = 'Booking… ';
     fetch('/api/imtex-booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
-      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw { email: [].concat(j.message).filter(function (m) { return /email/i.test(m); })[0] };
+          return j;
+        });
+      })
       .then(function (res) {
         ov.querySelector('.yxp-name').textContent = ', ' + d.name.split(' ')[0];
         setSlot(res && res.slot);
@@ -155,7 +160,7 @@ function tyGo(f, b, x) { var n = String((b && b.name) || '').trim().split(/\s+/)
         var sl = (res && res.slot) || {};
         setTimeout(function () { tyGo('imtex', d, '&s=' + encodeURIComponent(sl.label || '') + '&a=' + (sl.start || '') + '&b=' + (sl.end || '') + (sl.allDay ? '&d=1' : '')); }, 300);
       })
-      .catch(function () { err.textContent = 'Could not send. Please try again, or call +91 95009 10403.'; err.hidden = false; })
+      .catch(function (x) { err.textContent = (x && x.email) || 'Could not send. Please try again, or call +91 95009 10403.'; err.hidden = false; })
       .then(function () { b.disabled = false; b.firstChild.nodeValue = 'Book my slot '; });
   });
 

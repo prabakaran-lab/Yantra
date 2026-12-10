@@ -1,4 +1,5 @@
-import { IsEmail, IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsIn, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsWorkEmail } from './work-email';
 
 export class ContactDto {
   @IsString() @MinLength(2) @MaxLength(80)
@@ -7,7 +8,7 @@ export class ContactDto {
   @IsOptional() @IsString() @MaxLength(120)
   company?: string;
 
-  @IsEmail()
+  @IsWorkEmail()
   email: string;
 
   @IsString() @MinLength(5) @MaxLength(30)

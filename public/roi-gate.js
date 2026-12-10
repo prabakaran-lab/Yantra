@@ -79,7 +79,7 @@ function tyGo(f, b, x) { var n = String((b && b.name) || '').trim().split(/\s+/)
       fetch('/api/roi-lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error([].concat(d.message).join(', ')); return d; }); })
         .then(function () { done(body.name); if (window.gtag) window.gtag('event', 'generate_lead', { method: CALC }); if (window.dataLayer) window.dataLayer.push({ event: 'roi_lead', calculator: CALC }); setTimeout(function () { tyGo('roi', body, '&e=' + encodeURIComponent(body.estimate || '') + '&c=' + encodeURIComponent(CALC)); }, 250); })
-        .catch(function () { btn.disabled = false; btn.firstChild.textContent = 'Send me this report '; msg.className = 'rg-msg err'; msg.textContent = 'Could not send. Please try again, or call +91 95009 10403.'; });
+        .catch(function (x) { btn.disabled = false; btn.firstChild.textContent = 'Send me this report '; msg.className = 'rg-msg err'; msg.textContent = /email/i.test(x.message) ? x.message : 'Could not send. Please try again, or call +91 95009 10403.'; });
     });
     form.addEventListener('input', function () {
       if (form.dataset.started) return; form.dataset.started = 1;
